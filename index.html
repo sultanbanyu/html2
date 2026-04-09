@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surabaya Keren</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: white;
+}
+
+/* NAVBAR */
+.navbar {
+    background: linear-gradient(90deg, red, black);
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 40px;
+    background: #222;
+}
+
+/* GRID / CONTENT */
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+/* CARD */
+.card {
+    background: #1e1e1e;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 5px solid red;
+}
+
+/* PAGE */
+.page {
+    display: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+h2, h3 {
+    color: #ff4500;
+}
+p {
+    font-size: 16px;
+    line-height: 1.5;
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div>🦈 Surabaya</div>
+    <div>
+        <a href="#" onclick="showPage('kota')">Kota</a>
+        <a href="#" onclick="showPage('wisata')">Wisata</a>
+        <a href="#" onclick="showPage('profil')">Profil</a>
+    </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>Selamat Datang di Surabaya</h1>
+    <p>Kota Pahlawan yang penuh sejarah</p>
+</div>
+
+<!-- CONTENT -->
+<div class="container">
+    <!-- KOTA -->
+    <div id="kota" class="page">
+        <div class="card">
+            <h2>🏙️ Kota Surabaya</h2>
+            <p>Surabaya adalah kota terbesar kedua di Indonesia setelah Jakarta, sekaligus ibu kota Provinsi Jawa Timur. Kota ini dikenal sebagai Kota Pahlawan karena perannya yang penting dalam sejarah perjuangan kemerdekaan Indonesia.</p>
+        </div>
+    </div>
+
+    <!-- WISATA -->
+    <div id="wisata" class="page">
+        <div class="card">
+            <h3>Tugu Pahlawan</h3>
+            <p>Tugu Pahlawan adalah monumen bersejarah di Surabaya yang menjadi simbol perjuangan rakyat dalam mempertahankan kemerdekaan Indonesia, khususnya pada peristiwa 10 November 1945.</p>
+        </div>
+
+        <div class="card">
+            <h3>Suramadu</h3>
+            <p>Jembatan Suramadu adalah jembatan terpanjang di Indonesia yang menghubungkan Kota Surabaya dengan Pulau Madura. Jembatan ini menjadi ikon penting dan memperlancar transportasi antar wilayah.</p>
+        </div>
+
+        <div class="card">
+            <h3>Patung Sura dan Baya</h3>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/09/Patung_Suro_Boyo_-_Surabaya.jpg" alt="Patung Sura dan Baya Surabaya">
+            <p>Patung Sura dan Baya merupakan simbol Kota Surabaya yang menggambarkan pertarungan antara ikan hiu (sura) dan buaya (baya). Nama Surabaya sendiri berasal dari dua hewan tersebut yang melambangkan keberanian dan kekuatan.</p>
+        </div>
+    </div>
+
+    <!-- PROFIL -->
+    <div id="profil" class="page">
+        <div class="card">
+            <h2>👤 Profil</h2>
+            <p>Nama: Sultan Banyu</p>
+            <p>Kelas: X RPL</p>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById("kota").style.display = "grid";
+
+function showPage(page) {
+    let pages = document.querySelectorAll(".page");
+    pages.forEach(p => p.style.display = "none");
+    document.getElementById(page).style.display = "grid";
+}
+</script>
+
+</body>
+</html>
